@@ -16,7 +16,7 @@ def get_dashboard_stats():
     user=User.query.get(current_user_id)
 
     is_teacher=any(role.name=='teacher' for role in user.roles)
-    is_admin=any(role.nema=='admin' for role in user.roles)
+    is_admin=any(role.name=='admin' for role in user.roles)
 
     stats={}
     if is_teacher:
@@ -61,9 +61,9 @@ def get_platform_stats():
 
     # 今日活跃用户
     today=datetime.utcnow().date()
-    today_active=db.session.query.filter(
+    today_active=db.session.query(WatchSession.user_id).filter(
         func.date(WatchSession.started_at)==today
-    ).distinct(WatchSession.user_id).count()
+    ).distinct().count()
 
     return jsonify({
         'total_courses':total_courses,

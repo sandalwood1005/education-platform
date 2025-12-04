@@ -8,13 +8,16 @@ class Config:
     """基础配置"""
 
     SECRET_KEY=os.environ.get('SECRET_KEY')
+    SESSION_COOKIE_SECURE=True
+    SESSION_COOKIE_HTTPONLY=True
+    SESSION_COOKIE_SAMESITE='Lax'
 
     # MySQL数据库配置
     SQLALCHEMY_DATABASE_URI=os.environ.get('SQLALCHEMY_DATABASE_URL')
     SQLALCHEMY_TRACK_MODIFICATIONS=False
     SQLALCHEMY_ENGINE_OPTIONS={
-        'pool_size':'20', #表示最多可以同时建立多少个数据库连接
-        'max_overflow':'30', #表示在达到最大连接数（max_connections）后，允许额外创建的连接数量
+        'pool_size':20, #表示最多可以同时建立多少个数据库连接
+        'max_overflow':30, #表示在达到最大连接数（max_connections）后，允许额外创建的连接数量
         'pool_pre_ping':True, #用于控制连接池在每次从池中获取数据库连接之前是否先发送一个测试查询（通常是 `SELECT 1`）来检查连接是否仍然有效
         'pool_recycle':3600, #表示连接池中连接的最大空闲时间，超过这个时间后，连接会被回收
     }
@@ -23,6 +26,8 @@ class Config:
     JWT_SECRET_KEY=os.environ.get('JWT_SECRET_KEY')
     JWT_ACCESS_TOKEN_EXPIRES=timedelta(hours=24)
     JWT_REFRESH_TOKEN_EXPIRES=timedelta(days=30)
+    JWT_COOKIE_SECURE=True
+    JWT_COOKIE_CSRF_PROTECT=True
 
     # Redis配置
     REDIS_URL=os.environ.get('REDIS_URL')
@@ -45,3 +50,8 @@ class Config:
     MAX_CONTENT_LENGTH=500*1024*1024
     UPLOAD_FOLDER='/tmp/uploads'
     ALLOWED_EXTENSIONS= {'mp4', 'avi', 'mov', 'mkv', 'pdf', 'doc', 'docx', 'ppt', 'pptx', 'jpg', 'jpeg', 'png', 'gif'}
+
+    # 生产环境密钥检查
+    def __init__(self):
+        if not self.SECURE_KEY or self.SECURE_KEY =='dev-secret-key':
+            raise ValueError('SECURE_KEY必须设置为安全的随机值')

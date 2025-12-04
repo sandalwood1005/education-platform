@@ -41,6 +41,10 @@ class Enrollment(db.Model):
         db.Index('ix_enrollment_user_course','user_id','course_id')
     ) #确保一个用户只能选一次课程
 
+    __table_args__=(
+        db.CheckConstraint('overall_progress>=0 AND overall_progress<=100',name='check_progress_range')
+    )
+
     def recalc_overall_progress(self):
         """
         计算该 enrollment 的总体进度（基于 lesson 完成度/时长权重）

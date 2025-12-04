@@ -88,6 +88,10 @@ class Lesson(db.Model):
     __table_args__=(
         db.UniqueConstraint('chapter_id','order',name='unique_lesson_order'),
     )
+    __table_args__=(
+        db.Index('ix_lesson_chapter_published','chapter_id','is_published'),
+        db.Index('ix_lesson_type_published','lesson_type','is_published')
+    )
 
     def to_dict(self,include_progress=False):
         data={
