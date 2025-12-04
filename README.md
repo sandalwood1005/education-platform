@@ -1,11 +1,18 @@
 系统要求
-操作系统: Ubuntu 20.04+ / CentOS 8+ / macOS
+操作系统
+Ubuntu 20.04+
 
-Python: 3.12+
+CentOS 8+
 
+macOS
+
+Python
+3.12+
+
+硬件要求
 内存: 8GB+ (推荐16GB)
 
-存储: 100GB+ (视频存储需求)
+存储: 100GB+ (有视频存储需求时，推荐这个存储数，如果仅仅是为了学习，多少存储都可以)
 
 依赖服务
 服务	版本	端口	用途
@@ -15,20 +22,18 @@ MinIO	最新	9000	文件存储
 Elasticsearch	8.x	9200	搜索服务
 📥 快速开始
 1. 克隆项目
-
+bash
 git clone https://github.com/sandlewood/education-platform.git
 cd education-platform
-
 2. 环境配置
-
+bash
 # 复制环境配置模板
 cp .env.example .env
 
 # 编辑环境配置
 vim .env
-
 环境变量配置 (.env):
-
+env
 # 应用配置
 FLASK_ENV=development
 SECRET_KEY=your-super-secret-key-change-in-production
@@ -49,10 +54,9 @@ MINIO_SECURE=False
 
 # Elasticsearch配置
 ELASTICSEARCH_URL=http://localhost:9200
-
 3. 使用Docker快速部署（推荐）
 docker-compose.yml:
-
+yaml
 version: '3.8'
 
 services:
@@ -150,10 +154,8 @@ volumes:
   redis_data:
   minio_data:
   es_data:
-
-
 启动所有服务:
-
+bash
 # 构建并启动所有服务
 docker-compose up -d --build
 
@@ -162,15 +164,12 @@ docker-compose ps
 
 # 查看日志
 docker-compose logs -f web
-
-
 4. 手动安装部署
 安装Python依赖:
-
+bash
 pip install -e .
-
 数据库初始化:
-
+bash
 # 创建数据库
 flask db init
 flask db migrate -m "初始迁移"
@@ -180,10 +179,8 @@ flask db upgrade
 flask shell
 >>> from app import create_default_roles
 >>> create_default_roles()
-
-
 启动服务:
-
+bash
 # 开发环境
 python run.py
 
@@ -195,13 +192,9 @@ celery -A app.celery_app worker --loglevel=info
 
 # 启动Celery Beat (新终端)
 celery -A app.celery_app beat --loglevel=info
-
-
-
 🔧 生产环境配置
-
 Nginx配置
-
+nginx
 # /etc/nginx/sites-available/education-platform
 upstream education_app {
     server 127.0.0.1:5000;
@@ -234,11 +227,9 @@ server {
         proxy_set_header Host $host;
     }
 }
-
-
 系统服务配置
 systemd服务文件 (/etc/systemd/system/education-platform.service):
-
+ini
 [Unit]
 Description=Education Platform Web Service
 After=network.target
@@ -253,12 +244,9 @@ Restart=always
 
 [Install]
 WantedBy=multi-user.target
-
-
 📊 监控和维护
-
 健康检查
-
+bash
 # 应用健康检查
 curl http://localhost:5000/api/monitor/system_status
 
@@ -266,10 +254,8 @@ curl http://localhost:5000/api/monitor/system_status
 flask shell
 >>> from app import db
 >>> db.session.execute('SELECT 1').fetchall()
-
-
 备份策略
-
+bash
 #!/bin/bash
 # backup.sh
 
